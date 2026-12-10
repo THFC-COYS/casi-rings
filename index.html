@@ -4,26 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CASI — Center for AI Strategy and Innovation | AI for Human Flourishing</title>
-<meta name="description" content="The governance rings of CASI, the Center for AI Strategy and Innovation: fifteen domains of university AI under one servant leader. AI for Human Flourishing.">
+<meta name="description" content="A proposal for Grand Canyon University: the governance rings of CASI, the Center for AI Strategy and Innovation. Sixteen domains of university AI under one human servant leader. AI for Human Flourishing.">
+<meta name="theme-color" content="#170a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23522398'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='800' fill='%23c9a227' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: radial-gradient(1200px 800px at 50% -10%, #3b1478 0%, #22104a 45%, #150830 100%);
-    color: #f3efff; min-height: 100vh; padding: 34px 16px 48px 16px; text-align: center;
+    background: radial-gradient(1200px 800px at 50% -10%, #522398 0%, #2c1350 48%, #170a2e 100%);
+    color: #f3efff; min-height: 100vh; padding: 40px 16px 56px 16px; text-align: center;
   }
-  header h1 { font-size: 15px; letter-spacing: .34em; font-weight: 700; color: #c9a227; text-transform: uppercase; }
-  header h2 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; margin-top: 8px; line-height: 1.15; }
+  header h1 { font-size: 15px; letter-spacing: .34em; margin-right: -0.34em; font-weight: 700; color: #c9a227; text-transform: uppercase; }
+  header h2 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; margin-top: 8px; line-height: 1.15; letter-spacing: -0.01em; }
   header p.sub { margin-top: 8px; font-size: clamp(14px, 2.6vw, 17px); color: #cfc4f5; }
-  svg#ringsX { max-width: 640px; width: 100%; height: auto; margin-top: 10px; }
-  .seg { cursor: pointer; transition: transform .38s cubic-bezier(.34,1.4,.44,1), filter .3s ease; }
+  header p.frame { margin: 10px auto 0 auto; font-size: 14.5px; line-height: 1.55; color: #e6defc; max-width: 620px; }
+  .hrule { width: 48px; height: 2px; background: #c9a227; border-radius: 2px; margin: 14px auto 0 auto; }
+  svg#ringsX { max-width: 640px; width: 100%; height: auto; margin-top: 16px; }
+  .seg { cursor: pointer; touch-action: manipulation; transition: transform .38s cubic-bezier(.34,1.4,.44,1), filter .3s ease; }
   .seg:hover { filter: brightness(1.08); }
-  .hint { font-size: 12px; color: #b7a8e8; letter-spacing: .08em; margin-top: 4px; animation: pulse 2.6s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  .hint { font-size: 12px; color: #b7a8e8; letter-spacing: .08em; margin-top: 4px; opacity: .85; }
+  .legend { display: flex; gap: 18px; justify-content: center; margin-top: 14px; font-size: 12.5px; color: #b7a8e8; flex-wrap: wrap; }
+  .legend b { color: #f3efff; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 5px; vertical-align: -2px; }
   .panel {
-    margin: 16px auto 4px auto; max-width: 620px; text-align: left;
-    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-left: 4px solid #c9a227;
-    border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(6px);
+    margin: 20px auto 4px auto; max-width: 640px; text-align: left;
+    background: rgba(26, 11, 54, 0.62); border: 1px solid rgba(201,162,39,0.28); border-left: 4px solid #c9a227;
+    border-radius: 14px; padding: 16px 18px; box-shadow: 0 18px 40px rgba(10, 3, 26, 0.45);
   }
   .panel.pop { animation: pop .38s cubic-bezier(.34,1.3,.44,1); }
   @keyframes pop { 0% { transform: translateY(8px) scale(.985); opacity: .3; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
@@ -32,49 +38,62 @@
   .panel p { margin: 0 0 7px 0; font-size: 14.5px; line-height: 1.55; color: #e6defc; }
   .panel p:last-child { margin-bottom: 0; }
   .panel .k { font-weight: 700; color: #e9d98a; }
-  .rule { width: 120px; height: 2px; margin: 20px auto 0 auto; background: linear-gradient(90deg, transparent, #c9a227, transparent); border-radius: 2px; }
-  .tagline { font-size: clamp(17px, 3.6vw, 22px); font-weight: 800; letter-spacing: .14em; color: #d9c6ff; margin-top: 8px; text-transform: uppercase; }
-  .legend { display: flex; gap: 18px; justify-content: center; margin-top: 14px; font-size: 12.5px; color: #b7a8e8; flex-wrap: wrap; }
-  .legend b { color: #f3efff; }
-  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
-  footer { margin-top: 30px; font-size: 12.5px; line-height: 1.6; color: #9d8bd6; max-width: 620px; margin-left: auto; margin-right: auto; }
+  .segnav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 640px; margin: 18px auto 0 auto; }
+  .segnav button {
+    font: inherit; font-size: 12.5px; font-weight: 600; color: #e6defc;
+    background: rgba(26, 11, 54, 0.62); border: 1px solid rgba(201,162,39,0.35);
+    border-radius: 20px; padding: 7px 12px; cursor: pointer;
+  }
+  .segnav button:hover { border-color: #c9a227; }
+  .segnav button[aria-pressed="true"] { background: #522398; border-color: #c9a227; color: #ffffff; }
+  .segnav button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  .rule { width: 160px; height: 2px; margin: 24px auto 0 auto; background: linear-gradient(90deg, transparent, #c9a227, transparent); border-radius: 2px; }
+  .tagline { font-size: clamp(17px, 3.6vw, 22px); font-weight: 700; letter-spacing: .18em; margin-right: -0.18em; color: #e9d98a; margin-top: 8px; text-transform: uppercase; }
+  footer { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: #cfc4f5; max-width: 640px; padding: 0 40px; margin-left: auto; margin-right: auto; }
+  footer .close { display: block; margin-top: 6px; color: #9d8bd6; }
+  @media (prefers-reduced-motion: reduce) {
+    .seg, .panel.pop { transition: none; animation: none; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>CASI</h1>
   <h2>Center for AI Strategy and Innovation</h2>
-  <p class="sub">One direction for AI across the whole university, led by an AI servant leader.</p>
+  <p class="sub">One direction for AI across the whole university, led by a human servant leader for AI.</p>
+  <p class="frame">A proposal for Grand Canyon University. Today AI work is scattered across Academic Web Services, Enterprise Technology, and CETLA, with no single owner. CASI is the missing center.</p>
+  <div class="hrule"></div>
 </header>
 
-<svg id="ringsX" viewBox="0 0 640 664" role="img" aria-label="Interactive rings of CASI governance. Click a segment for detail."></svg>
-<div class="hint">CLICK ANY SEGMENT, OR THE CENTER, TO EXPLORE</div>
+<svg id="ringsX" viewBox="0 0 640 680" role="group" aria-label="CASI governance rings: three rings of sixteen domains around the CASI center" aria-hidden="true"></svg>
+<div class="hint">TAP OR CLICK ANY SEGMENT, OR THE CENTER, TO EXPLORE</div>
+<div class="legend">
+  <span><span class="sw" style="background:linear-gradient(135deg,#8a5fc0,#3f1a75);"></span><b>Ring 1</b>&nbsp;The Learning Core</span>
+  <span><span class="sw" style="background:linear-gradient(135deg,#c9b3ec,#a98fd6);"></span><b>Ring 2</b>&nbsp;The Platforms</span>
+  <span><span class="sw" style="background:linear-gradient(135deg,#e2d6f7,#c9b3ec);"></span><b>Ring 3</b>&nbsp;Guardrails &amp; Reach</span>
+</div>
 
-<div class="panel" id="panel"></div>
+<div class="panel" id="panel" aria-live="polite" aria-atomic="true"></div>
+
+<nav class="segnav" id="segnav" aria-label="Explore the rings by name"></nav>
 
 <div class="rule"></div>
 <div class="tagline">AI for Human Flourishing</div>
-<div class="legend">
-  <span><span class="sw" style="background:#6d28d9;"></span><b>Ring 1</b>&nbsp;The Learning Core</span>
-  <span><span class="sw" style="background:#a78bfa;"></span><b>Ring 2</b>&nbsp;The Platforms</span>
-  <span><span class="sw" style="background:#c9bffa; border:1px solid #6d28d9;"></span><b>Ring 3</b>&nbsp;Guardrails &amp; Reach</span>
-</div>
 
 <footer>
-  The rings are named for enduring functions, never for tools or departments, so the model survives year after year:
-  as the university grows, new segments join a ring without redesigning the rings.
-  The center sets direction and standards; the units build and run.
+  The rings are named for enduring functions, never for tools or departments, so the model survives year after year: as the university grows, new segments join a ring without redesigning the rings.
+  <span class="close">The center sets direction and standards; the units build and run.</span>
 </footer>
 
 <script>
 (function () {
   var DETAILS = {
     casi: { ring: 'The Center', title: 'CASI: Center for AI Strategy and Innovation',
-      owns: 'The whole picture. Led by the AI servant leader, CASI sets one AI direction for the university, from generative AI through agentic AI and beyond, with humans firmly in charge.',
-      moves: 'The university AI census, the Agents Kickoff Team, and Policy Suite v1, all chartered from this center.' },
+      owns: 'The whole picture. Led by a human servant leader for AI, CASI sets one AI direction for the university, from generative AI through agentic AI and beyond, with humans firmly in charge. The center sets direction and standards; the units build and run.',
+      moves: 'Charter the center and seat the Agents Kickoff Team, the directors of curriculum, campus technology, and academic web services. Year one commissions the census, Policy Suite v1, and one approved stack.' },
     curriculum: { ring: 'Ring 1 · The Learning Core', title: 'Curriculum & Teaching',
-      owns: 'How AI enters course design, learning outcomes, and program review across every college, with the new MBAI as the flagship model other programs learn from.',
-      moves: 'The Use, Discern, Create, Lead arc built into the first-year experience: every first-year student learns to use AI well, discern what it produces, create with it, and lead with it, grounded in GCU\'s Christian call to lead by serving.' },
+      owns: 'How AI enters course design, learning outcomes, and program review across every college, with the new MBA in AI (MBAI) as the flagship model other programs learn from.',
+      moves: 'The Use, Discern, Create, Lead arc built into the first-year experience: every first-year student learns to use AI well, discern what it produces, create with it, and lead with it, grounded in GCU\u2019s Christian call to lead by serving.' },
     student: { ring: 'Ring 1 · The Learning Core', title: 'Student AI Use',
       owns: 'Student AI literacy, tutoring standards, and the integrity rules: disclosure of AI use and verified authorship instead of AI detection guesswork.',
       moves: 'An AI Work Log standard for major assignments, so a teacher can hear what a student actually did.' },
@@ -82,19 +101,19 @@
       owns: 'Teaching tools, grading support, and licensed faculty digital twins: consented, compensated, and under the teacher\u2019s control, so one teacher\u2019s expertise can reach students at 2 a.m.',
       moves: 'A digital twin pilot with volunteer faculty, and a faculty AI playbook for every college.' },
     software: { ring: 'Ring 2 · The Platforms', title: 'University Software & Platforms',
-      owns: 'The approved AI stack across the LMS and homegrown platforms: what gets built, what gets bought, and what gets retired.',
+      owns: 'The approved AI stack across the LMS and homegrown platforms: what gets built, what gets bought, and what gets retired. This segment owns fit: whether a tool belongs on the stack at all.',
       moves: 'One approved stack decision, ending unit-by-unit purchases of overlapping tools.' },
     hardware: { ring: 'Ring 2 · The Platforms', title: 'Campus Hardware & Infrastructure',
       owns: 'Classroom technology, labs, devices, displays, and the campus compute that AI runs on, so the physical campus keeps pace with the digital one.',
       moves: 'A classroom AI readiness audit, and a device baseline so no student is locked out by old hardware.' },
     governance: { ring: 'Ring 3 · Guardrails & Reach', title: 'Governance & Policy',
       owns: 'One policy suite for the whole university: acceptable use, ethics, human-in-the-loop standards, and clear accountability when AI gets something wrong.',
-      moves: 'Policy Suite v1, published and taught, not just posted.' },
+      moves: 'Policy Suite v1: acceptable use, ethics, and human-in-the-loop standards, published and taught in every college, not just posted.' },
     privacy: { ring: 'Ring 3 · Guardrails & Reach', title: 'Data Privacy & Security',
-      owns: 'FERPA, data classification, and the vendor gate: no AI tool touches student records until it has been reviewed and approved here.',
+      owns: 'FERPA, data classification, and the data review every tool must pass: no AI tool touches student records until its use of that data has been reviewed and approved here.',
       moves: 'A data classification standard and a single vendor review path for every AI purchase.' },
     finance: { ring: 'Ring 3 · Guardrails & Reach', title: 'Finance & Procurement',
-      owns: 'The AI budget, contracts, and vendor spend, including the data-use clauses that decide what a vendor may do with university information.',
+      owns: 'The AI budget, contracts, and vendor spend, including the data-use clauses that decide what a vendor may do with university information. This segment owns the money: no contract signs without its review.',
       moves: 'A full AI spend inventory, so duplicated tools surface in the first quarter.' },
     measurement: { ring: 'Ring 3 · Guardrails & Reach', title: 'Measurement & Impact',
       owns: 'The receipts: the AI census and inventory, the adoption and impact dashboard, and the reviews that show what is working and what is shelfware.',
@@ -109,28 +128,41 @@
       owns: 'Advising, enrollment, financial aid, and student support: the workflows where agents do the processing while humans keep the judgment.',
       moves: 'Three agent pilots, each with a named owner, a metric, and a report back.' },
     research: { ring: 'Ring 3 · Guardrails & Reach', title: 'Research & Horizon Scanning',
-      owns: 'The university\u2019s research enterprise, faculty scholarship, grants, labs, and research computing, plus the forward watch from generative to agentic AI toward AGI.',
-      moves: 'A quarterly AI pulse briefing to leadership, and the annual State of AI report.' },
+      owns: 'The university\u2019s research enterprise: faculty scholarship, grants, labs, and the research computing behind them, so GCU research keeps pace with the field it studies.',
+      moves: 'An annual State of AI in Research report, and a research computing roadmap reviewed every year.' },
+    trends: { ring: 'Ring 3 · Guardrails & Reach', title: 'Trends & Awareness',
+      owns: 'The university\u2019s early warning and its broadcast: tracking new models, tools, and vendor offerings as they land, then keeping every college and unit current, so nobody is surprised by a capability that shipped last month.',
+      moves: 'A monthly AI pulse to every college and unit, new-offering alerts as they release, and a quarterly trend briefing for leadership.' },
     external: { ring: 'Ring 3 · Guardrails & Reach', title: 'External Ecosystem',
-      owns: 'Employers, vendors, accreditors, and community partners: the outside world the strategy has to answer to.',
+      owns: 'Employers, vendors, accreditors, and community partners: the outside world the strategy has to answer to, and the relationships that keep programs honest about the jobs graduates will actually enter.',
       moves: 'Employer advisory input wired into program design, so graduates are ready for the jobs that exist.' },
     alumni: { ring: 'Ring 3 · Guardrails & Reach', title: 'Alumni & Advancement',
       owns: 'Alumni and donors as a named constituency: AI-powered engagement, career programming for graduates, and advancement analytics.',
       moves: 'AI career programming for alumni, because the university\u2019s promise does not end at graduation.' }
   };
 
+  var NAV = [
+    ['casi', 'CASI: The Center'], ['curriculum', 'Curriculum & Teaching'], ['student', 'Student AI Use'],
+    ['faculty', 'Faculty & Teacher AI Use'], ['software', 'University Software & Platforms'],
+    ['hardware', 'Campus Hardware & Infrastructure'], ['governance', 'Governance & Policy'],
+    ['privacy', 'Data Privacy & Security'], ['finance', 'Finance & Procurement'], ['measurement', 'Measurement & Impact'],
+    ['equity', 'Equity & Access'], ['enablement', 'Enablement & Adoption'], ['operations', 'Operations & Student Services'],
+    ['research', 'Research & Horizon Scanning'], ['trends', 'Trends & Awareness'], ['external', 'External Ecosystem'], ['alumni', 'Alumni & Advancement']
+  ];
+
   var svg = document.getElementById('ringsX');
   var panel = document.getElementById('panel');
+  var nav = document.getElementById('segnav');
   var NS = 'http://www.w3.org/2000/svg';
   var cx = 320, cy = 320, LIFT = 16;
 
   var defs = document.createElementNS(NS, 'defs');
   defs.innerHTML =
     '<radialGradient id="gCenter" cx="38%" cy="28%" r="82%">' +
-      '<stop offset="0%" stop-color="#d6c9fd"/><stop offset="42%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#45148f"/></radialGradient>' +
-    '<linearGradient id="gR1" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#9668f7"/><stop offset="100%" stop-color="#571fb3"/></linearGradient>' +
-    '<linearGradient id="gR2" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#cdbcfd"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>' +
-    '<linearGradient id="gR3" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#e6dfff"/><stop offset="100%" stop-color="#b3a1fa"/></linearGradient>' +
+      '<stop offset="0%" stop-color="#d9ccf5"/><stop offset="42%" stop-color="#522398"/><stop offset="100%" stop-color="#2c1350"/></radialGradient>' +
+    '<linearGradient id="gR1" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#8a5fc0"/><stop offset="100%" stop-color="#3f1a75"/></linearGradient>' +
+    '<linearGradient id="gR2" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#c9b3ec"/><stop offset="100%" stop-color="#a98fd6"/></linearGradient>' +
+    '<linearGradient id="gR3" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#e2d6f7"/><stop offset="100%" stop-color="#c9b3ec"/></linearGradient>' +
     '<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3d97b"/><stop offset="50%" stop-color="#c9a227"/><stop offset="100%" stop-color="#f7e79a"/></linearGradient>' +
     '<linearGradient id="gSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
     '<clipPath id="clipCenter"><circle cx="' + cx + '" cy="' + cy + '" r="80"/></clipPath>' +
@@ -153,35 +185,37 @@
            ' L' + i2[0] + ' ' + i2[1] + ' A' + r0 + ' ' + r0 + ' 0 1 0 ' + i1[0] + ' ' + i1[1] + ' A' + r0 + ' ' + r0 + ' 0 1 0 ' + i2[0] + ' ' + i2[1] + ' Z';
   }
 
-  svg.appendChild(el('ellipse', { cx: cx, cy: cy + LIFT + 318, rx: 262, ry: 19, fill: '#000000', opacity: 0.35, filter: 'url(#blurSoft)' }));
+  svg.appendChild(el('ellipse', { cx: cx, cy: cy + LIFT + 318, rx: 262, ry: 19, fill: '#000000', opacity: 0.22, filter: 'url(#blurSoft)' }));
   var body = el('g', { filter: 'url(#discShadow)' });
   body.appendChild(el('path', { d: 'M' + (cx - 310) + ' ' + cy + ' L' + (cx - 310) + ' ' + (cy + LIFT) +
-    ' A310 310 0 0 0 ' + (cx + 310) + ' ' + (cy + LIFT) + ' L' + (cx + 310) + ' ' + cy + ' A310 310 0 0 1 ' + (cx - 310) + ' ' + cy + ' Z', fill: '#3d1478' }));
-  body.appendChild(el('circle', { cx: cx, cy: cy, r: 310, fill: '#4c1d95' }));
+    ' A310 310 0 0 0 ' + (cx + 310) + ' ' + (cy + LIFT) + ' L' + (cx + 310) + ' ' + cy + ' A310 310 0 0 1 ' + (cx - 310) + ' ' + cy + ' Z', fill: '#3a1a6e' }));
+  body.appendChild(el('circle', { cx: cx, cy: cy, r: 310, fill: '#522398' }));
   svg.appendChild(body);
 
   var rings = [
-    { r0: 86,  r1: 162, grad: 'url(#gR1)', txt: '#ffffff', lift: 9, lpos: 0.5, rot: -60, fs: 11, items: [
+    { r0: 86,  r1: 162, grad: 'url(#gR1)', txt: '#ffffff', lift: 9, lpos: 0.5, rot: -120, fs: 11, items: [
       ['curriculum', ['Curriculum', '& Teaching']], ['student', ['Student', 'AI Use']], ['faculty', ['Faculty &', 'Teacher AI Use']] ]},
     { r0: 168, r1: 234, grad: 'url(#gR2)', txt: '#2e1065', lift: 5, lpos: 0.5, rot: -90, items: [
       ['software', ['University Software', '& Platforms']], ['hardware', ['Campus Hardware', '& Infrastructure']] ]},
-    { r0: 240, r1: 308, grad: 'url(#gR3)', txt: '#2e1065', lift: 0, rot: -18, fs: 10.5, lpos: 0.54, tangential: true, items: [
+    { r0: 240, r1: 308, grad: 'url(#gR3)', txt: '#2e1065', lift: 0, rot: -16.36, fs: 10.5, lpos: 0.54, tangential: true, items: [
       ['governance', ['Governance', '& Policy']], ['privacy', ['Data Privacy', '& Security']], ['finance', ['Finance &', 'Procurement']],
       ['measurement', ['Measurement', '& Impact']], ['equity', ['Equity', '& Access']], ['enablement', ['Enablement', '& Adoption']],
-      ['operations', ['Operations &', 'Student Services']], ['research', ['Research &', 'Horizon Scanning']], ['external', ['External', 'Ecosystem']],
-      ['alumni', ['Alumni &', 'Advancement']] ]}
+      ['operations', ['Operations &', 'Student Services']], ['research', ['Research &', 'Horizon Scanning']], ['trends', ['Trends &', 'Awareness']],
+      ['external', ['External', 'Ecosystem']], ['alumni', ['Alumni &', 'Advancement']] ]}
   ];
 
   var segEls = {};
   rings.forEach(function (ring) {
-    if (ring.lift > 0) svg.appendChild(el('path', { d: annulus(ring.r0, ring.r1, cy + ring.lift), fill: '#2a0a54', opacity: 0.55 }));
+    if (ring.lift > 0) svg.appendChild(el('path', { d: annulus(ring.r0, ring.r1, cy + ring.lift), fill: '#2c1350', opacity: 0.55 }));
     var n = ring.items.length, rot = ring.rot || 0;
     ring.items.forEach(function (pair, i) {
       var id = pair[0], lines = pair[1];
       var a0 = rot + i * 360 / n, a1 = rot + (i + 1) * 360 / n, mid = (a0 + a1) / 2;
       var g = el('g', { 'class': 'seg', 'data-id': id });
-      var p = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: ring.grad, stroke: 'rgba(46,16,101,0.55)', 'stroke-width': 1 });
+      var p = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: ring.grad, stroke: 'rgba(23,10,46,0.55)', 'stroke-width': 1 });
       g.appendChild(p);
+      var hit = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: 'none', stroke: 'rgba(0,0,0,0)', 'stroke-width': 14, 'pointer-events': 'stroke' });
+      g.appendChild(hit);
       var rm = ring.r0 + (ring.r1 - ring.r0) * ring.lpos, pos = pt(rm, mid, cy);
       var labelRot = ring.tangential ? (((mid + 90) % 180) - 90) : 0;
       var tg = el('g', labelRot ? { transform: 'rotate(' + labelRot + ' ' + pos[0] + ' ' + pos[1] + ')' } : {});
@@ -199,14 +233,14 @@
   });
 
   [165, 237].forEach(function (r) {
-    svg.appendChild(el('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: '#2e1065', 'stroke-width': 2.4, opacity: 0.45 }));
+    svg.appendChild(el('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: '#2c1350', 'stroke-width': 2.4, opacity: 0.45 }));
     svg.appendChild(el('circle', { cx: cx, cy: cy - 1.6, r: r, fill: 'none', stroke: '#ffffff', 'stroke-width': 1, opacity: 0.28 }));
   });
-  svg.appendChild(el('circle', { cx: cx, cy: cy, r: 309, fill: 'none', stroke: '#341062', 'stroke-width': 3 }));
+  svg.appendChild(el('circle', { cx: cx, cy: cy, r: 309, fill: 'none', stroke: '#2c1350', 'stroke-width': 3 }));
   svg.appendChild(el('circle', { cx: cx, cy: cy, r: 305, fill: 'none', stroke: '#ffffff', 'stroke-width': 1, opacity: 0.3 }));
 
   var centerG = el('g', { 'class': 'seg', 'data-id': 'casi' });
-  centerG.appendChild(el('circle', { cx: cx, cy: cy + 6, r: 82, fill: '#22084a', opacity: 0.6 }));
+  centerG.appendChild(el('circle', { cx: cx, cy: cy + 6, r: 82, fill: '#1d0b40', opacity: 0.6 }));
   var cMain = el('circle', { cx: cx, cy: cy, r: 82, fill: 'url(#gCenter)' });
   centerG.appendChild(cMain);
   centerG.appendChild(el('ellipse', { cx: cx - 6, cy: cy - 46, rx: 74, ry: 40, fill: 'url(#gSheen)', 'clip-path': 'url(#clipCenter)', 'pointer-events': 'none' }));
@@ -228,21 +262,40 @@
   centerG.addEventListener('click', function () { select('casi'); });
   svg.appendChild(centerG); segEls['casi'] = centerG;
 
+  var navBtns = {};
+  NAV.forEach(function (pair) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = pair[1];
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { select(pair[0]); });
+    nav.appendChild(b);
+    navBtns[pair[0]] = b;
+  });
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function render(id) {
     Object.keys(segEls).forEach(function (k) {
       var g = segEls[k], on = (k === id);
       g.style.transform = on ? 'translate(' + g._dx + 'px,' + g._dy + 'px)' : 'translate(0px,0px)';
-      if (g._path) { g._path.setAttribute('stroke', on ? '#c9a227' : 'rgba(46,16,101,0.55)'); g._path.setAttribute('stroke-width', on ? 3 : 1); }
+      if (g._path) { g._path.setAttribute('stroke', on ? '#c9a227' : 'rgba(23,10,46,0.55)'); g._path.setAttribute('stroke-width', on ? 3 : 1); }
       if (g._ring) { g._ring.setAttribute('stroke-width', on ? 4.5 : 2.6); }
       g.style.filter = on ? 'brightness(1.09)' : '';
     });
+    Object.keys(navBtns).forEach(function (k) { navBtns[k].setAttribute('aria-pressed', k === id ? 'true' : 'false'); });
     var d = DETAILS[id];
     panel.innerHTML = '<span class="chip">' + d.ring + '</span><h3>' + d.title + '</h3>' +
       '<p><span class="k">What CASI owns:</span> ' + d.owns + '</p>' +
       '<p><span class="k">First moves:</span> ' + d.moves + '</p>';
     panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
   }
-  function select(id) { render(id); }
+  function select(id) {
+    render(id);
+    var r = panel.getBoundingClientRect();
+    if (r.bottom > window.innerHeight || r.top < 0) {
+      panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  }
   render('casi');
 })();
 </script>
