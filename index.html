@@ -322,36 +322,78 @@
   ];
 
   var segEls = {};
-  rings.forEach(function (ring) {
-    if (ring.lift > 0) svg.appendChild(el('path', { d: annulus(ring.r0, ring.r1, cy + ring.lift), fill: '#2c1350', opacity: 0.55 }));
-    var n = ring.items.length, rot = ring.rot || 0;
-    ring.items.forEach(function (pair, i) {
-      var id = pair[0], lines = pair[1];
-      var a0 = rot + i * 360 / n, a1 = rot + (i + 1) * 360 / n, mid = (a0 + a1) / 2;
-      var g = el('g', { 'class': 'seg', 'data-id': id });
-      var p = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: ring.grad, stroke: 'rgba(23,10,46,0.55)', 'stroke-width': 1 });
-      g.appendChild(p);
-      var hit = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: 'none', stroke: 'rgba(0,0,0,0)', 'stroke-width': 14, 'pointer-events': 'stroke' });
-      g.appendChild(hit);
-      var rm = ring.r0 + (ring.r1 - ring.r0) * ring.lpos, pos = pt(rm, mid, cy);
-      var labelRot = ring.tangential ? (((mid + 90) % 180) - 90) : 0;
-      var tg = el('g', labelRot ? { transform: 'rotate(' + labelRot + ' ' + pos[0] + ' ' + pos[1] + ')' } : {});
-      lines.forEach(function (line, li) {
-        var t = el('text', { x: pos[0], y: pos[1] + (li - (lines.length - 1) / 2) * 13 + 4, 'text-anchor': 'middle',
-          style: 'font-size:' + (ring.fs || 12) + 'px; font-weight:700; fill:' + ring.txt + '; pointer-events:none;' });
-        t.textContent = line; tg.appendChild(t);
+  var builtNodes = [];
+  var ringsAnchor = null;
+  var groovePairs = [];
+  function insertNode(n) {
+    if (ringsAnchor && ringsAnchor.parentNode === svg) svg.insertBefore(n, ringsAnchor);
+    else svg.appendChild(n);
+  }
+  function buildRings(layout) {
+    builtNodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    builtNodes = [];
+    Object.keys(segEls).forEach(function (k) { if (k !== 'casi') delete segEls[k]; });
+    layout.forEach(function (ring) {
+      if (ring.lift > 0) {
+        var an = el('path', { d: annulus(ring.r0, ring.r1, cy + ring.lift), fill: '#2c1350', opacity: 0.55 });
+        insertNode(an); builtNodes.push(an);
+      }
+      var n = ring.items.length, rot = ring.rot || 0;
+      ring.items.forEach(function (pair, i) {
+        var id = pair[0], lines = pair[1];
+        var a0 = rot + i * 360 / n, a1 = rot + (i + 1) * 360 / n, mid = (a0 + a1) / 2;
+        var g = el('g', { 'class': 'seg', 'data-id': id });
+        var p = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: ring.grad, stroke: 'rgba(23,10,46,0.55)', 'stroke-width': 1 });
+        g.appendChild(p);
+        var hit = el('path', { d: arcPath(ring.r0, ring.r1, a0, a1, cy), fill: 'none', stroke: 'rgba(0,0,0,0)', 'stroke-width': 14, 'pointer-events': 'stroke' });
+        g.appendChild(hit);
+        var rm = ring.r0 + (ring.r1 - ring.r0) * ring.lpos, pos = pt(rm, mid, cy);
+        var labelRot = ring.tangential ? (((mid + 90) % 180) - 90) : 0;
+        var tg = el('g', labelRot ? { transform: 'rotate(' + labelRot + ' ' + pos[0] + ' ' + pos[1] + ')' } : {});
+        lines.forEach(function (line, li) {
+          var t = el('text', { x: pos[0], y: pos[1] + (li - (lines.length - 1) / 2) * 13 + 4, 'text-anchor': 'middle',
+            style: 'font-size:' + (ring.fs || 12) + 'px; font-weight:700; fill:' + ring.txt + '; pointer-events:none;' });
+          t.textContent = line; tg.appendChild(t);
+        });
+        g.appendChild(tg);
+        var rad = (mid - 90) * Math.PI / 180;
+        g._dx = Math.cos(rad) * 7; g._dy = Math.sin(rad) * 7; g._path = p;
+        g.addEventListener('click', function () { select(id); });
+        insertNode(g); builtNodes.push(g); segEls[id] = g;
       });
-      g.appendChild(tg);
-      var rad = (mid - 90) * Math.PI / 180;
-      g._dx = Math.cos(rad) * 7; g._dy = Math.sin(rad) * 7; g._path = p;
-      g.addEventListener('click', function () { select(id); });
-      svg.appendChild(g); segEls[id] = g;
     });
-  });
+    groovePairs.forEach(function (pair, i) {
+      var show = i < layout.length - 1;
+      pair.forEach(function (c) {
+        c.style.display = show ? '' : 'none';
+        if (show) c.setAttribute('r', layout[i].r1 + 3);
+      });
+    });
+  }
+  function focusLayout(key) {
+    var cards = LENSES[key].cards;
+    var present = [];
+    rings.forEach(function (ring) {
+      var items = ring.items.filter(function (pair) { return cards[pair[0]]; });
+      if (items.length) present.push({ src: ring, items: items });
+    });
+    var n = present.length;
+    var bands = n === 1 ? [[86, 308]] : n === 2 ? [[86, 196], [202, 308]] : [[86, 162], [168, 234], [240, 308]];
+    var fonts = n === 1 ? [15] : n === 2 ? [14, 12] : null;
+    return present.map(function (p, i) {
+      return { r0: bands[i][0], r1: bands[i][1], grad: p.src.grad, txt: p.src.txt, lift: p.src.lift,
+        lpos: p.src.lpos, rot: -90, fs: fonts ? fonts[i] : p.src.fs, tangential: p.src.tangential, items: p.items };
+    });
+  }
+  buildRings(rings);
 
   [165, 237].forEach(function (r) {
-    svg.appendChild(el('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: '#2c1350', 'stroke-width': 2.4, opacity: 0.45 }));
-    svg.appendChild(el('circle', { cx: cx, cy: cy - 1.6, r: r, fill: 'none', stroke: '#ffffff', 'stroke-width': 1, opacity: 0.28 }));
+    var pair = [];
+    pair.push(el('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: '#2c1350', 'stroke-width': 2.4, opacity: 0.45 }));
+    pair.push(el('circle', { cx: cx, cy: cy - 1.6, r: r, fill: 'none', stroke: '#ffffff', 'stroke-width': 1, opacity: 0.28 }));
+    pair.forEach(function (c) { svg.appendChild(c); });
+    if (!ringsAnchor) ringsAnchor = pair[0];
+    groovePairs.push(pair);
   });
   svg.appendChild(el('circle', { cx: cx, cy: cy, r: 309, fill: 'none', stroke: '#2c1350', 'stroke-width': 3 }));
   svg.appendChild(el('circle', { cx: cx, cy: cy, r: 305, fill: 'none', stroke: '#ffffff', 'stroke-width': 1, opacity: 0.3 }));
@@ -412,11 +454,20 @@
     if (key) {
       var L = LENSES[key];
       lensbanner.innerHTML = '<b>Through the lens of the ' + L.name + ':</b> ' + L.stake +
-        '<span class="sub2">Five cards are written from this college\u2019s seat. The rest are the university standard.</span>';
+        '<span class="sub2">The medallion zooms to the rings this college shapes. Everything else stays in the University View.</span>';
       lensbanner.classList.add('on');
     } else {
       lensbanner.classList.remove('on');
       lensbanner.innerHTML = '';
+    }
+    buildRings(key ? focusLayout(key) : rings);
+    Object.keys(navBtns).forEach(function (id) {
+      navBtns[id].style.display = (!key || id === 'casi' || segEls[id]) ? '' : 'none';
+    });
+    if (currentId !== 'casi' && !segEls[currentId]) {
+      var first = null;
+      (key ? focusLayout(key) : rings).forEach(function (r) { if (!first && r.items.length) first = r.items[0][0]; });
+      currentId = first || 'casi';
     }
     render(currentId);
   }
