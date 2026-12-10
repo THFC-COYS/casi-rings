@@ -49,6 +49,23 @@
   .segnav button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
   .rule { width: 160px; height: 2px; margin: 24px auto 0 auto; background: linear-gradient(90deg, transparent, #c9a227, transparent); border-radius: 2px; }
   .tagline { font-size: clamp(17px, 3.6vw, 22px); font-weight: 700; letter-spacing: .18em; margin-right: -0.18em; color: #e9d98a; margin-top: 8px; text-transform: uppercase; }
+  .lensbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 640px; margin: 18px auto 0 auto; }
+  .lensbar button {
+    font: inherit; font-size: 12.5px; font-weight: 600; color: #e6defc;
+    background: rgba(26, 11, 54, 0.62); border: 1px solid rgba(201,162,39,0.35);
+    border-radius: 20px; padding: 7px 12px; cursor: pointer;
+  }
+  .lensbar button:hover { border-color: #c9a227; }
+  .lensbar button[aria-pressed="true"] { background: #522398; border-color: #c9a227; color: #ffffff; }
+  .lensbar button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  .lensbanner {
+    display: none; max-width: 640px; margin: 14px auto 0 auto; text-align: center;
+    font-size: 14px; line-height: 1.55; color: #e6defc;
+    background: rgba(26, 11, 54, 0.62); border: 1px solid rgba(201,162,39,0.28); border-radius: 12px; padding: 11px 16px;
+  }
+  .lensbanner.on { display: block; }
+  .lensbanner b { color: #e9d98a; }
+  .lensbanner .sub2 { display: block; margin-top: 3px; font-size: 12px; color: #b7a8e8; }
   footer { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: #cfc4f5; max-width: 640px; padding: 0 40px; margin-left: auto; margin-right: auto; }
   footer .close { display: block; margin-top: 6px; color: #9d8bd6; }
   @media (prefers-reduced-motion: reduce) {
@@ -64,6 +81,9 @@
   <p class="frame">A proposal for Grand Canyon University. Today AI work is fragmented across many departments, with no single owner. CASI is the missing center.</p>
   <div class="hrule"></div>
 </header>
+
+<nav class="lensbar" id="lensbar" aria-label="Choose a college lens"></nav>
+<div class="lensbanner" id="lensbanner"></div>
 
 <svg id="ringsX" viewBox="0 0 640 680" role="group" aria-label="CASI governance rings: three rings of sixteen domains around the CASI center" aria-hidden="true"></svg>
 <div class="hint">TAP OR CLICK ANY SEGMENT, OR THE CENTER, TO EXPLORE</div>
@@ -140,6 +160,103 @@
       owns: 'Alumni and donors as a named constituency: AI-powered engagement, career programming for graduates, and advancement analytics.',
       moves: 'AI career programming for alumni, because the university\u2019s promise does not end at graduation.' }
   };
+
+  var LENSES = {
+    ccob: { short: 'CCOB', name: 'Colangelo College of Business',
+      stake: 'CCOB is where the university\u2019s AI leadership is already being built; CASI turns that head start into the model every college learns from.',
+      cards: {
+        curriculum: { owns: 'AI across the business curriculum, with the new MBA in AI (MBAI) as the flagship: the Use, Discern, Create, Lead arc piloted in first-year business courses, and AI inside cases and financial modeling instead of bolted on.', moves: 'Pilot the arc in the first-year business core, and publish the MBAI playbook for other colleges to adopt.' },
+        student: { owns: 'Verified authorship for business work: the AI Work Log on case analyses and pitch decks, disclosure of AI assistance, and tutoring standards for the quantitative courses where business students struggle most.', moves: 'An AI Work Log standard for case and capstone courses, starting with the senior strategy sequence.' },
+        measurement: { owns: 'Accreditation-grade evidence: the AI census and impact dashboard wired into ACBSP assurance of learning, so CASI reporting answers questions the college must answer anyway.', moves: 'Map the AI impact dashboard to ACBSP assurance-of-learning measures in the first reporting cycle.' },
+        external: { owns: 'Employer advisory boards, internships, and the Phoenix business community as the college\u2019s standing relationships: the input that keeps business programs honest about the AI skills employers now expect.', moves: 'An employer AI expectations review with the college advisory board, repeated every academic year.' },
+        trends: { owns: 'A business AI pulse for CCOB: what is landing in marketing, finance, and operations hiring, translated into what faculty teach and what students practice each term.', moves: 'A monthly business AI brief for CCOB faculty, tied to live Phoenix employer demand.' }
+      } },
+    education: { short: 'Education', name: 'College of Education',
+      stake: 'CASI helps future teachers master AI as a craft before they lead classrooms of their own.',
+      cards: {
+        curriculum: { owns: 'AI inside teacher preparation itself: lesson design, assessment literacy, and classroom-ready practice, so every GCU education graduate enters a school already fluent in the tools districts are adopting.', moves: 'An AI lesson-design studio in the methods courses, where candidates build, test, and defend a lesson before teaching it live.' },
+        student: { owns: 'Clear rules for education students on AI in their own coursework: disclosure, verified authorship, and practice judging AI output the way they will one day judge it for pupils.', moves: 'An AI Work Log for lesson plans and unit designs, showing the thinking a candidate did beyond the tool.' },
+        faculty: { owns: 'Teaching tools and licensed digital twins for education faculty: consented, compensated, and under each professor\u2019s control, extending supervision and feedback to candidates in classrooms across the valley.', moves: 'A digital twin pilot with volunteer methods faculty, focused on feedback for field-experience lesson plans.' },
+        equity: { owns: 'Access as a design rule: every approved tool checked for disability accessibility and low-bandwidth use, because GCU graduates will teach in under-resourced schools where equity gaps are widest.', moves: 'An accessibility and bias review of the college\u2019s AI toolkit before the next cohort of candidates uses it.' },
+        external: { owns: 'District and school partners as co-designers: placement schools help set what AI-ready teaching looks like, and their feedback shapes candidate preparation year after year.', moves: 'A partner-district roundtable on AI in K-12 classrooms, hosted in the first term, with findings fed into methods courses.' }
+      } },
+    nursing: { short: 'Nursing & Health Care', name: 'College of Nursing and Health Care Professions',
+      stake: 'CASI guards patient data discipline and sharpens clinical judgment, the two things nursing cannot afford to lose.',
+      cards: {
+        privacy: { owns: 'HIPAA-grade discipline for every AI tool in nursing education: patient data, real or simulated, never enters an unapproved system, and students learn that boundary as a clinical habit.', moves: 'A data-handling standard for simulation and clinical coursework, taught in the first nursing course and audited each term.' },
+        student: { owns: 'AI tutoring that builds clinical judgment instead of replacing it: Mira already supports pre-nursing science students, and CASI sets the standard for tutors that question before they answer.', moves: 'Tutor standards for nursing courses: every AI answer in dosage and assessment practice ends with a check the student must perform.' },
+        curriculum: { owns: 'AI woven into simulation, skills labs, and clinical reasoning courses, with assessment redesigned so students prove judgment live, in person, the way licensure and patients will demand.', moves: 'One simulation scenario rebuilt with an AI patient voice, debriefed against a judgment rubric in the first term.' },
+        operations: { owns: 'Clinical placement coordination, scheduling, and student support get agent assistance for the paperwork, while placement decisions and student concerns stay with human coordinators who know the partners.', moves: 'An agent pilot for placement paperwork: forms, reminders, and deadline tracking, with coordinators reporting time saved each term.' },
+        trends: { owns: 'A clinical AI watch for the college: new documentation tools, ambient scribes, and hospital system offerings translated into what faculty must teach and what students will meet on day one.', moves: 'A monthly clinical AI brief for nursing faculty, one page, tied to the systems local hospitals are actually deploying.' }
+      } },
+    science: { short: 'Natural Sciences', name: 'College of Natural Sciences',
+      stake: 'CASI gives GCU scientists research computing, honest tools, and a faith-and-science voice in how AI develops.',
+      cards: {
+        research: { owns: 'Research computing that scales with ambition: shared GPU capacity, data pipelines, and AI methods support for faculty scholarship and undergraduate research across the sciences.', moves: 'A shared GPU and data resource for science faculty, launched with two funded projects in the first year.' },
+        student: { owns: 'Mira, the AI science tutor already serving pre-nursing and science students, becomes the college standard: tutoring that teaches problem solving step by step instead of handing over answers.', moves: 'Mira coverage extended to general chemistry and physics, with faculty reviewing tutor transcripts each month for accuracy.' },
+        hardware: { owns: 'Labs built for an AI era: instrument data flowing into shared systems, classroom and bench computing refreshed on a planned cycle, and no course stalled by aging equipment.', moves: 'A lab-by-lab readiness audit: instruments, data capture, and compute, ranked into a three-year refresh plan.' },
+        trends: { owns: 'A science-specific horizon watch: AI in drug discovery, materials, and climate modeling, plus the integrity questions AI-generated data raises for honest scholarship in a Christian university.', moves: 'A quarterly science-and-faith AI briefing for faculty, pairing each major advance with its research and ethics implications.' },
+        curriculum: { owns: 'AI inside the scientific method itself: data analysis, modeling, and literature work taught as core lab skills, with faith and science integration made explicit in every program.', moves: 'An AI data-analysis module added to the introductory lab sequence, assessed on method and interpretation, not output alone.' }
+      } },
+    engineering: { short: 'Engineering & Technology', name: 'College of Engineering and Technology',
+      stake: 'CET builds the AI stack the whole university runs on; CASI makes that work chartered, funded, and visible.',
+      cards: {
+        hardware: { owns: 'The labs, robotics fleet, GPU compute, and classroom technology CET runs for the university, plus the device baseline that keeps every engineering student building on current hardware.', moves: 'A lab and compute readiness audit across CET spaces, with a refresh plan priced before the next budget cycle.' },
+        curriculum: { owns: 'AI woven through the engineering curriculum CET already leads, home of GCU\u2019s BS and MS in AI, with the Use, Discern, Create, Lead arc as the spine.', moves: 'Pilot the arc in the AI degree core, then carry the pattern into every CET program review.' },
+        software: { owns: 'The development environments, simulation tools, and homegrown platforms CET builds and maintains, judged by one standard: whether a tool belongs on the university stack.', moves: 'Inventory every CET-built tool and platform, then nominate the strongest for the university approved stack.' },
+        research: { owns: 'CET\u2019s research enterprise: AI and robotics scholarship, the AI/VR Lab, industry-sponsored projects, and the research computing that keeps GCU engineering at the field\u2019s edge.', moves: 'A research computing roadmap for the AI/VR Lab, reviewed annually against funded project demand.' },
+        student: { owns: 'How CET students use AI in code, design, and lab work: disclosure of AI assistance and verified authorship, so a graduate\u2019s portfolio proves the skill is theirs.', moves: 'An AI Work Log standard for capstone and lab courses, starting with the senior design sequence.' }
+      } },
+    artsmedia: { short: 'Arts & Media', name: 'College of Arts and Media',
+      stake: 'CAM\u2019s students graduate into industries AI is rewriting fastest; CASI keeps their authorship, craft, and portfolios defensible.',
+      cards: {
+        curriculum: { owns: 'AI inside the creative curriculum: generative tools taught as instruments in film, design, music, and theatre, with craft fundamentals protected where the hand still matters.', moves: 'A creative AI module in the first-year core, piloted in design and film production courses.' },
+        student: { owns: 'Student creative work and its rights: disclosure of AI assistance, verified authorship, and clear ownership of portfolios, so CAM graduates can prove what they made.', moves: 'An authorship and disclosure standard for portfolio and showcase work, taught before the first juried review.' },
+        external: { owns: 'CAM\u2019s industry relationships: studios, agencies, labels, and production partners whose AI expectations set the bar for what a CAM portfolio must demonstrate at graduation.', moves: 'An employer and studio advisory review of AI skills in CAM programs, repeated every academic year.' },
+        trends: { owns: 'The creative AI watch for CAM: new generative tools for image, sound, video, and performance, briefed to faculty before they reach students through social feeds.', moves: 'A monthly creative-tools pulse for CAM faculty, with a try-before-you-teach lab session each term.' },
+        faculty: { owns: 'CAM faculty practice with AI: creative tools in the studio classroom, and licensed digital twins of master teachers, consented and under the teacher\u2019s control.', moves: 'A volunteer twin pilot with two CAM master teachers, plus a studio AI playbook for adjunct faculty.' }
+      } },
+    humanities: { short: 'Humanities & Social Sciences', name: 'College of Humanities and Social Sciences',
+      stake: 'CHSS teaches the university to write, reason, and judge; CASI gives that voice the governance seat.',
+      cards: {
+        governance: { owns: 'The ethical conscience of the policy suite: CHSS faculty voice on acceptable use, human judgment, and societal impact inside every standard CASI sets for the university.', moves: 'A CHSS seat in Policy Suite v1 drafting, with an ethics review of every standard before publication.' },
+        curriculum: { owns: 'Writing and reasoning across the CHSS curriculum, where AI enters as a tool to test, never a voice to borrow, in composition, psychology, communication, and social work.', moves: 'The Use, Discern, Create, Lead arc piloted in composition and introductory psychology, the college\u2019s highest-enrollment courses.' },
+        student: { owns: 'Verified authorship where writing is the discipline itself: disclosure standards and AI Work Logs that let CHSS faculty hear a student\u2019s own thinking in every paper.', moves: 'An AI Work Log requirement for major writing assignments, starting in composition and research methods.' },
+        trends: { owns: 'The societal watch for CHSS: how AI is shifting media, mental health, ministry, and public life, translated into teaching material for the university\u2019s discussion classrooms.', moves: 'A quarterly societal-impact briefing from CHSS faculty, delivered to leadership and the kickoff team.' },
+        research: { owns: 'CHSS scholarship on AI\u2019s human effects: ethics, communication, psychology, and community impact, including CSWE-accredited social work research on the populations AI reaches first.', moves: 'A CHSS research showcase in the annual State of AI report, with seed support for ethics studies.' }
+      } },
+    theology: { short: 'Theology', name: 'College of Theology',
+      stake: 'Theology carries the worldview the whole center runs on: what a human is, and what flourishing means.',
+      cards: {
+        governance: { owns: 'The theological voice in every policy: human dignity, conscience, and the Christian account of flourishing that the university\u2019s AI rules must answer to.', moves: 'Draft the theological foundations statement that opens Policy Suite v1, written with faculty from every college at the table.' },
+        curriculum: { owns: 'How AI enters ministry formation and biblical studies: a tool for research and languages, never a substitute for the student\u2019s own exegesis, prayer, or preaching.', moves: 'Build AI literacy into the first-year theology sequence, with explicit norms for sermon preparation, languages, and pastoral writing.' },
+        student: { owns: 'Clear norms for future pastors: disclosed AI use in study, verified authorship in preaching and writing, and formation that keeps the student\u2019s own voice primary.', moves: 'Adopt the AI Work Log for exegesis papers and sermon manuscripts, so mentors see the student\u2019s process, not just the product.' },
+        trends: { owns: 'The watch on AI and the church: new tools for ministry, shifts in how congregations learn, and the theological questions each new capability raises.', moves: 'Send a quarterly ministry AI briefing to theology faculty and partner churches, flagging tools worth testing and claims worth questioning.' },
+        external: { owns: 'Churches, denominations, and ministry partners as the constituency: the employers and communities who will receive these graduates and judge their AI habits.', moves: 'Convene a pastors and ministry leaders roundtable on AI in church life, and feed its conclusions into program review.' }
+      } },
+    doctoral: { short: 'Doctoral Studies', name: 'College of Doctoral Studies',
+      stake: 'Doctoral scholarship sets the university\u2019s standard for research integrity, and AI now tests that standard at every stage.',
+      cards: {
+        research: { owns: 'The rules of scholarly inquiry with AI: literature reviews, data analysis, and writing where the scholar\u2019s judgment stays visible and every AI contribution is disclosed.', moves: 'Publish a doctoral AI use standard covering literature reviews, analysis, and dissertation writing, with disclosure required at every milestone.' },
+        student: { owns: 'Doctoral candidates\u2019 AI practice across the dissertation journey: permitted tools, prohibited substitutions, and a record of use a chair can inspect at any point.', moves: 'Add an AI use declaration to proposal and dissertation milestones, signed by the candidate and reviewed by the chair.' },
+        faculty: { owns: 'Chairs and mentors equipped for AI-era supervision: training to read AI-assisted drafts critically, coach authentic scholarship, and spot outsourced thinking early.', moves: 'Run a chair and mentor institute on supervising AI-assisted research, with shared rubrics for feedback on methods chapters.' },
+        measurement: { owns: 'Evidence that doctoral scholarship stays rigorous: completion and quality indicators, disclosure compliance, and research output tracked without reducing scholarship to counts alone.', moves: 'Build a doctoral research dashboard joining milestone progress, disclosure compliance, and publication output, reviewed by college leadership each term.' },
+        curriculum: { owns: 'Doctoral coursework redesigned around AI: methods courses that teach AI-assisted inquiry directly, and residencies where candidates defend their process as well as their findings.', moves: 'Revise the research methods sequence to teach AI-assisted inquiry explicitly, including verification, bias checks, and documented search strategies.' }
+      } },
+    honors: { short: 'Ingram Honors', name: 'Ingram Honors College',
+      stake: 'Honors students will meet AI first and push it furthest, making the college the university\u2019s natural proving ground.',
+      cards: {
+        curriculum: { owns: 'Interdisciplinary seminars where AI is the object of study as much as a tool: ethics, evidence, and invention examined across the sciences and humanities together.', moves: 'Launch an honors seminar on AI and human flourishing, co-taught across colleges, as a model for interdisciplinary AI coursework.' },
+        student: { owns: 'Honors students as the university\u2019s pilot cohort: earliest access to new tools, the deepest literacy training, and authorship standards their peers will later inherit.', moves: 'Recruit the first student AI fellows cohort to pilot new tools and report findings to the whole university.' },
+        enablement: { owns: 'The proving ground for adoption: honors faculty and students test practices first, document what works, and carry playbooks outward to the wider university.', moves: 'Stand up an honors AI lab where tested practices become short playbooks other colleges can adopt without starting over.' },
+        research: { owns: 'Undergraduate research at the frontier: honors projects that use AI methods, study AI\u2019s effects, and present findings in public venues beyond the classroom.', moves: 'Fund honors undergraduate research on AI in society, with a public showcase where students defend their methods and findings.' },
+        trends: { owns: 'Early signal for the university: honors students encounter new tools first, and their structured reports turn curiosity into intelligence every college can use.', moves: 'Publish a student-led AI field notes brief each term, summarizing new tools tested and lessons the university should act on.' }
+      } }
+  };
+
+  var LENS_ORDER = ['ccob', 'education', 'nursing', 'science', 'engineering', 'artsmedia', 'humanities', 'theology', 'doctoral', 'honors'];
+  var currentLens = null;
+  var currentId = 'casi';
 
   var NAV = [
     ['casi', 'CASI: The Center'], ['curriculum', 'Curriculum & Teaching'], ['student', 'Student AI Use'],
@@ -273,6 +390,37 @@
     navBtns[pair[0]] = b;
   });
 
+  var lensbar = document.getElementById('lensbar');
+  var lensbanner = document.getElementById('lensbanner');
+  var lensBtns = {};
+  function addLensBtn(key, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', key === null ? 'true' : 'false');
+    b.addEventListener('click', function () { setLens(key); });
+    lensbar.appendChild(b);
+    lensBtns[key === null ? 'university' : key] = b;
+  }
+  addLensBtn(null, 'University View');
+  LENS_ORDER.forEach(function (key) { addLensBtn(key, LENSES[key].short); });
+  function setLens(key) {
+    currentLens = key;
+    Object.keys(lensBtns).forEach(function (k) {
+      lensBtns[k].setAttribute('aria-pressed', (key === null ? 'university' : key) === k ? 'true' : 'false');
+    });
+    if (key) {
+      var L = LENSES[key];
+      lensbanner.innerHTML = '<b>Through the lens of the ' + L.name + ':</b> ' + L.stake +
+        '<span class="sub2">Five cards are written from this college\u2019s seat. The rest are the university standard.</span>';
+      lensbanner.classList.add('on');
+    } else {
+      lensbanner.classList.remove('on');
+      lensbanner.innerHTML = '';
+    }
+    render(currentId);
+  }
+
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function render(id) {
     Object.keys(segEls).forEach(function (k) {
@@ -283,8 +431,14 @@
       g.style.filter = on ? 'brightness(1.09)' : '';
     });
     Object.keys(navBtns).forEach(function (k) { navBtns[k].setAttribute('aria-pressed', k === id ? 'true' : 'false'); });
-    var d = DETAILS[id];
-    panel.innerHTML = '<span class="chip">' + d.ring + '</span><h3>' + d.title + '</h3>' +
+    currentId = id;
+    var base = DETAILS[id], d = base, lensTag = '';
+    if (currentLens && LENSES[currentLens].cards[id]) {
+      var o = LENSES[currentLens].cards[id];
+      d = { ring: base.ring, title: base.title, owns: o.owns, moves: o.moves };
+      lensTag = ' · ' + LENSES[currentLens].short + ' Lens';
+    }
+    panel.innerHTML = '<span class="chip">' + d.ring + lensTag + '</span><h3>' + d.title + '</h3>' +
       '<p><span class="k">What CASI owns:</span> ' + d.owns + '</p>' +
       '<p><span class="k">First moves:</span> ' + d.moves + '</p>';
     panel.classList.remove('pop'); void panel.offsetWidth; panel.classList.add('pop');
