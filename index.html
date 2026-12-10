@@ -85,6 +85,56 @@
   .lensChips button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
   footer { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: #cfc4f5; max-width: 640px; padding: 0 40px; margin-left: auto; margin-right: auto; }
   footer .close { display: block; margin-top: 6px; color: #9d8bd6; }
+  .copybtn {
+    display: block; margin: 12px auto 0 auto; font: inherit; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.1em; color: #e9d98a; background: rgba(26, 11, 54, 0.62);
+    border: 1px solid rgba(201,162,39,0.5); border-radius: 16px; padding: 7px 14px; cursor: pointer;
+  }
+  .copybtn:hover { border-color: #c9a227; }
+  .copybtn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  .glance { max-width: 720px; margin: 30px auto 0 auto; text-align: left; }
+  .glance h4 { text-align: center; font-size: 12.5px; letter-spacing: 0.16em; color: #b7a8e8; margin: 0 0 10px 0; }
+  .glance .grow {
+    display: flex; gap: 12px; align-items: baseline; text-decoration: none; color: inherit;
+    padding: 9px 12px; border-top: 1px solid rgba(201,162,39,0.18);
+  }
+  .glance .grow:hover { background: rgba(82, 35, 152, 0.35); }
+  .glance .gname { flex: 0 0 218px; font-weight: 700; font-size: 13.5px; color: #f0e9d8; }
+  .glance .gstake { flex: 1 1 auto; font-size: 13px; line-height: 1.45; color: #cfc3f2; }
+  .glance .garr { color: #c9a227; font-weight: 700; }
+  .printcards { display: none; }
+  @media (min-width: 1024px) {
+    .stage { display: flex; gap: 30px; align-items: flex-start; max-width: 1120px; margin: 24px auto 0 auto; padding: 0 16px; }
+    .discCol { flex: 0 0 590px; }
+    .discCol svg { max-width: 590px; }
+    .panelCol { flex: 1 1 auto; position: sticky; top: 22px; }
+    .panelCol .panel { max-width: none; margin-top: 4px; }
+    .panelCol .copybtn { margin-left: 0; }
+  }
+  @media (max-width: 700px) {
+    .lensbar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; scrollbar-width: none; }
+    .lensbar::-webkit-scrollbar { display: none; }
+    .lensbar button { flex: 0 0 auto; }
+    .glance .gname { flex-basis: 150px; }
+  }
+  @media print {
+    body::before { display: none; }
+    body { background: #ffffff; }
+    .lensbar, .lensbanner, .hint, .navtoggle, .segnav, .glance, .copybtn { display: none !important; }
+    .stage { display: block; max-width: none; }
+    .panelCol { position: static; }
+    .discCol svg { max-width: 500px; }
+    h1, h2, .tagline { color: #3f1a75; }
+    .sub, .frame, .legend, footer { color: #333333; }
+    .panel { background: #ffffff; border-color: #999999; color: #1a1a2e; box-shadow: none; }
+    .panel p { color: #222222; }
+    .panel .k { color: #3f1a75; }
+    .printcards { display: block; max-width: 720px; margin: 24px auto; color: #1a1a2e; text-align: left; }
+    .printcards h4 { letter-spacing: 0.14em; font-size: 13px; color: #3f1a75; }
+    .printcards .pcard { border-top: 1px solid #bbbbbb; padding: 8px 0; page-break-inside: avoid; }
+    .printcards h5 { margin: 0 0 4px 0; font-size: 14px; }
+    .printcards p { margin: 2px 0; font-size: 12.5px; line-height: 1.5; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .seg, .panel.pop { transition: none; animation: none; }
   }
@@ -102,18 +152,26 @@
 <nav class="lensbar" id="lensbar" aria-label="Choose a college lens"></nav>
 <div class="lensbanner" id="lensbanner"></div>
 
-<svg id="ringsX" viewBox="0 0 640 680" role="group" aria-label="CASI governance rings: three rings of sixteen domains around the CASI center" aria-hidden="true"></svg>
+<div class="stage">
+<div class="discCol">
+<svg id="ringsX" viewBox="0 0 640 680" role="group" aria-label="CASI governance rings: three rings of sixteen domains around the CASI center"></svg>
 <div class="hint">TAP OR CLICK ANY SEGMENT, OR THE CENTER, TO EXPLORE</div>
 <div class="legend">
   <span><span class="sw" style="background:linear-gradient(135deg,#8a5fc0,#3f1a75);"></span><b>Ring 1</b>&nbsp;The Learning Core</span>
   <span><span class="sw" style="background:linear-gradient(135deg,#c9b3ec,#a98fd6);"></span><b>Ring 2</b>&nbsp;The Platforms</span>
   <span><span class="sw" style="background:linear-gradient(135deg,#e2d6f7,#c9b3ec);"></span><b>Ring 3</b>&nbsp;Guardrails &amp; Reach</span>
 </div>
-
+</div>
+<div class="panelCol">
 <div class="panel" id="panel" aria-live="polite" aria-atomic="true"></div>
+<button class="copybtn" id="copybtn" type="button">COPY LINK TO THIS VIEW</button>
+</div>
+</div>
 
 <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="segnav">EXPLORE BY NAME <span class="car">▾</span></button>
 <nav class="segnav collapsed" id="segnav" aria-label="Explore the rings by name"></nav>
+
+<div class="glance" id="glance"></div>
 
 <div class="rule"></div>
 <div class="tagline">AI for Human Flourishing</div>
@@ -122,6 +180,8 @@
   The rings are named for enduring functions, never for tools or departments, so the model survives year after year: as the university grows, new segments join a ring without redesigning the rings.
   <span class="close">The center sets direction and standards; the units build and run.</span>
 </footer>
+
+<div class="printcards" id="printcards"></div>
 
 <script>
 (function () {
@@ -402,6 +462,16 @@
         var rad = (mid - 90) * Math.PI / 180;
         g._dx = Math.cos(rad) * 7; g._dy = Math.sin(rad) * 7; g._path = p;
         g.addEventListener('click', function () { select(id); });
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', DETAILS[id].title);
+        g.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(id); }
+        });
+        g.addEventListener('focus', function () {
+          if (g._path) { g._path.setAttribute('stroke', '#ffd94d'); g._path.setAttribute('stroke-width', 3); }
+        });
+        g.addEventListener('blur', function () { render(currentId); });
         insertNode(g); builtNodes.push(g); created.push(g); segEls[id] = g;
       });
     });
@@ -471,6 +541,14 @@
   centerG.appendChild(el('rect', { x: cx - 21, y: cy + 1.5, width: 42, height: 2, fill: 'url(#gGold)', rx: 1, 'pointer-events': 'none' }));
   centerG._dx = 0; centerG._dy = -5; centerG._path = cMain; centerG._ring = cRing;
   centerG.addEventListener('click', function () { select('casi'); });
+  centerG.setAttribute('tabindex', '0');
+  centerG.setAttribute('role', 'button');
+  centerG.setAttribute('aria-label', 'CASI: Center for AI Strategy and Innovation');
+  centerG.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select('casi'); }
+  });
+  centerG.addEventListener('focus', function () { cRing.setAttribute('stroke-width', 4.5); });
+  centerG.addEventListener('blur', function () { render(currentId); });
   svg.appendChild(centerG); segEls['casi'] = centerG;
 
   var navBtns = {};
@@ -525,7 +603,7 @@
       navBtns[id].style.display = (!key || id === 'casi' || segEls[id]) ? '' : 'none';
     });
     var presentIdx = key ? layout.map(function (l) { return l.srcIdx; }) : [0, 1, 2];
-    Array.prototype.forEach.call(document.querySelectorAll('.legend > div'), function (row, i) {
+    Array.prototype.forEach.call(document.querySelectorAll('.legend > span'), function (row, i) {
       row.style.opacity = presentIdx.indexOf(i) >= 0 ? '' : '0.35';
     });
     if (currentId !== 'casi' && !segEls[currentId]) {
@@ -588,6 +666,34 @@
     var nxt = order[(i + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length];
     select(nxt, true);
   });
+  var copybtn = document.getElementById('copybtn');
+  copybtn.addEventListener('click', function () {
+    var url = window.location.href;
+    function done() {
+      copybtn.textContent = 'LINK COPIED ✓';
+      setTimeout(function () { copybtn.textContent = 'COPY LINK TO THIS VIEW'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+    } else { window.prompt('Copy this link:', url); }
+  });
+
+  var glance = document.getElementById('glance');
+  var gh = '<h4>THE COLLEGES AT A GLANCE</h4>';
+  LENS_ORDER.forEach(function (key) {
+    var L = LENSES[key];
+    gh += '<a class="grow" href="#' + key + '"><span class="gname">' + L.name + '</span><span class="gstake">' + L.stake + '</span><span class="garr">→</span></a>';
+  });
+  glance.innerHTML = gh;
+
+  var pc = document.getElementById('printcards');
+  var ph = '<h4>THE SIXTEEN DOMAINS: UNIVERSITY STANDARD</h4>';
+  NAV.forEach(function (pair) {
+    var d = DETAILS[pair[0]];
+    ph += '<div class="pcard"><h5>' + d.title + '</h5><p><b>What CASI owns:</b> ' + d.owns + '</p><p><b>First moves:</b> ' + d.moves + '</p></div>';
+  });
+  pc.innerHTML = ph;
+
   applyHash();
   if (!hashApplied) render('casi');
 })();
