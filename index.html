@@ -38,7 +38,16 @@
   .panel p { margin: 0 0 7px 0; font-size: 14.5px; line-height: 1.55; color: #e6defc; }
   .panel p:last-child { margin-bottom: 0; }
   .panel .k { font-weight: 700; color: #e9d98a; }
-  .segnav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 640px; margin: 18px auto 0 auto; }
+  .segnav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 640px; margin: 12px auto 0 auto; }
+  .segnav.collapsed { display: none; }
+  .navtoggle {
+    display: block; margin: 16px auto 0 auto; font: inherit; font-size: 12.5px; font-weight: 700;
+    letter-spacing: 0.12em; color: #b7a8e8; background: none; border: none; cursor: pointer; padding: 6px 10px;
+  }
+  .navtoggle:hover { color: #e9d98a; }
+  .navtoggle:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  .navtoggle .car { display: inline-block; transition: transform 0.25s ease; }
+  .navtoggle[aria-expanded="true"] .car { transform: rotate(180deg); }
   .segnav button {
     font: inherit; font-size: 12.5px; font-weight: 600; color: #e6defc;
     background: rgba(26, 11, 54, 0.62); border: 1px solid rgba(201,162,39,0.35);
@@ -103,7 +112,8 @@
 
 <div class="panel" id="panel" aria-live="polite" aria-atomic="true"></div>
 
-<nav class="segnav" id="segnav" aria-label="Explore the rings by name"></nav>
+<button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="segnav">EXPLORE BY NAME <span class="car">▾</span></button>
+<nav class="segnav collapsed" id="segnav" aria-label="Explore the rings by name"></nav>
 
 <div class="rule"></div>
 <div class="tagline">AI for Human Flourishing</div>
@@ -296,6 +306,11 @@
   var svg = document.getElementById('ringsX');
   var panel = document.getElementById('panel');
   var nav = document.getElementById('segnav');
+  var navtoggle = document.getElementById('navtoggle');
+  navtoggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('collapsed') === false;
+    navtoggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   var NS = 'http://www.w3.org/2000/svg';
   var cx = 320, cy = 320, LIFT = 16;
 
